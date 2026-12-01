@@ -2,107 +2,124 @@
 #include <iostream>
 using namespace std;
 
-int n, x;
-int count = 0;
-
-class Node
+class Queue
 {
+    struct Node
+    {
+        int data;
+        Node *next;
+    };
+
+    int n, count;
+    Node *front;
+    Node *rear;
+
 public:
-    int data;
-    int index;
-    Node *next;
-};
 
-Node *front = NULL;
-Node *rear = NULL;
-
-// Enqueue
-void enqueue(int n)
-{
-    if(count == n)
+    Queue(int size)
     {
-        cout << "Queue is full" << endl;
-        return;
-    }
-
-    cout << "Enter customer id" << endl;
-    cin >> x;
-
-    Node *newnode = new Node;
-    newnode->data = x;
-    newnode->next = NULL;
-
-    if(front == NULL)
-    {
-        front = rear = newnode;
-        rear->next = front;
-    }
-    else
-    {
-        rear->next = newnode;
-        rear = newnode;
-        rear->next = front;
-    }
-
-    count++;
-}
-
-// Dequeue
-void dequeue()
-{
-    if(front == NULL)
-    {
-        cout << "Queue is empty";
-        return;
-    }
-
-    Node *temp = front;
-
-    cout << "Printing " << temp->data;
-
-    if(front == rear)
-    {
+        n = size;
+        count = 0;
         front = rear = NULL;
     }
-    else
+
+    // Enqueue
+    void enqueue()
     {
-        front = front->next;
-        rear->next = front;
+        if(count == n)
+        {
+            cout << "Queue is full" << endl;
+            return;
+        }
+
+        int x;
+        cout << "Enter customer id: ";
+        cin >> x;
+
+        Node *newnode = new Node;
+        newnode->data = x;
+        newnode->next = NULL;
+
+        if(front == NULL)
+        {
+            front = rear = newnode;
+            rear->next = front;
+        }
+        else
+        {
+            rear->next = newnode;
+            rear = newnode;
+            rear->next = front;
+        }
+
+        count++;
     }
 
-    delete temp;
-    count--;
-}
-
-// Display Queue
-void display(int n)
-{
-    if(front == NULL)
+    // Dequeue
+    void dequeue()
     {
-        cout << "Queue empty" << endl;
-        return;
+        if(front == NULL)
+        {
+            cout << "Queue is empty";
+            return;
+        }
+
+        Node *temp = front;
+
+        cout << "Printing " << temp->data << endl;
+
+        if(front == rear)
+        {
+            front = rear = NULL;
+        }
+        else
+        {
+            front = front->next;
+            rear->next = front;
+        }
+
+        delete temp;
+        count--;
     }
 
-    cout << "Waiting list" << endl;
-
-    Node *temp = front;
-
-    while(temp != rear)
+    // Display Queue
+    void display()
     {
+        if(front == NULL)
+        {
+            cout << "Queue empty" << endl;
+            return;
+        }
+
+        cout << "Waiting list" << endl;
+
+        Node *temp = front;
+
+        while(temp != rear)
+        {
+            cout << temp->data << endl;
+            temp = temp->next;
+        }
+
         cout << temp->data << endl;
-        temp = temp->next;
     }
-
-    cout << temp->data;
-}
+};
 
 // Main Function
 int main()
 {
-    int ch;
+    int n, ch;
 
-    cout << "Enter total members in the queue" << endl;
+    cout << "Enter total members in the queue: ";
     cin >> n;
+
+    if(n <= 0)
+    {
+        cout << "Invalid queue capacity";
+        return 0;
+    }
+
+    Queue q(n);
 
     do
     {
@@ -118,15 +135,15 @@ int main()
         switch(ch)
         {
             case 1:
-                enqueue(n);
+                q.enqueue();
                 break;
 
             case 2:
-                dequeue();
+                q.dequeue();
                 break;
 
             case 3:
-                display(n);
+                q.display();
                 break;
 
             case 4:
