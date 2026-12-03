@@ -1,0 +1,5 @@
+Jasprit Bumrah,9.0,43,2
+Mohommed Siraj,7.0,47,1
+Ravindra Jadeja,10.0,43,0
+Kuldeep Yadav,10.0,56,0
+Mohommed Shami,7.0,45,1

@@ -1,0 +1,3 @@
+Ashutosh,10.0,100,1
+Shivraj,5.0,42,0
+Parth,5.0,30,0

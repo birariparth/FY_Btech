@@ -1,141 +1,152 @@
-
 #include <iostream>
 #include <string>
 using namespace std;
 
-// Task Scheduler
-struct Task
+class System
 {
-    int id, priority;
-    float time;
-    string name;
-    Task *next;
-};
-
-Task *taskHead = NULL;
-
-// URL History
-struct Node
-{
-    string url;
-    Node *next;
-};
-
-Node *urlHead = NULL;
-string a[5];
-int count = 0;
-
-// Add Task according to priority
-void addTask(int id, string name, float t, int p)
-{
-    Task *n = new Task{id, p, t, name, NULL};
-
-    if(taskHead == NULL || p > taskHead->priority)
+    // Task Scheduler
+    struct Task
     {
-        n->next = taskHead;
-        taskHead = n;
+        int id, priority;
+        float time;
+        string name;
+        Task *next;
+    };
+
+    Task *taskHead;
+
+    // URL History
+    struct Node
+    {
+        string url;
+        Node *next;
+    };
+
+    Node *urlHead;
+    string a[5];
+    int count;
+
+public:
+
+    System()
+    {
+        taskHead = NULL;
+        urlHead = NULL;
+        count = 0;
     }
-    else
+
+    // Add Task according to priority
+    void addTask(int id, string name, float t, int p)
+    {
+        Task *n = new Task{id, p, t, name, NULL};
+
+        if(taskHead == NULL || p > taskHead->priority)
+        {
+            n->next = taskHead;
+            taskHead = n;
+        }
+        else
+        {
+            Task *temp = taskHead;
+
+            while(temp->next != NULL && temp->next->priority >= p)
+                temp = temp->next;
+
+            n->next = temp->next;
+            temp->next = n;
+        }
+
+        cout << "Task Added\n";
+    }
+
+    // Execute Highest Priority Task
+    void executeTask()
+    {
+        if(taskHead == NULL)
+        {
+            cout << "No Task Available\n";
+            return;
+        }
+
+        Task *temp = taskHead;
+
+        cout << "Executed Task: " << temp->name << endl;
+        cout << "Priority: " << temp->priority << endl;
+        cout << "Execution Time: " << temp->time << endl;
+
+        taskHead = taskHead->next;
+        delete temp;
+    }
+
+    // Display Tasks
+    void displayTask()
     {
         Task *temp = taskHead;
 
-        while(temp->next != NULL && temp->next->priority >= p)
+        if(temp == NULL)
+        {
+            cout << "No Tasks\n";
+            return;
+        }
+
+        while(temp != NULL)
+        {
+            cout << "ID: " << temp->id
+                 << " Name: " << temp->name
+                 << " Time: " << temp->time
+                 << " Priority: " << temp->priority << endl;
+
             temp = temp->next;
-
-        n->next = temp->next;
-        temp->next = n;
+        }
     }
 
-    cout << "Task Added\n";
-}
-
-// Execute Highest Priority Task
-void executeTask()
-{
-    if(taskHead == NULL)
+    // Visit URL
+    void visitURL(string url)
     {
-        cout << "No Task Available\n";
-        return;
-    }
+        Node *n = new Node{url, urlHead};
+        urlHead = n;
 
-    Task *temp = taskHead;
+        if(count == 5)
+        {
+            Node *temp = urlHead;
 
-    cout << "Executed Task: " << temp->name << endl;
-    cout << "Priority: " << temp->priority << endl;
-    cout << "Execution Time: " << temp->time << endl;
+            while(temp->next->next != NULL)
+                temp = temp->next;
 
-    taskHead = taskHead->next;
-    delete temp;
-}
+            delete temp->next;
+            temp->next = NULL;
+        }
+        else
+        {
+            count++;
+        }
 
-// Display Tasks
-void displayTask()
-{
-    Task *temp = taskHead;
-
-    if(temp == NULL)
-    {
-        cout << "No Tasks\n";
-        return;
-    }
-
-    while(temp != NULL)
-    {
-        cout << "ID: " << temp->id
-             << " Name: " << temp->name
-             << " Time: " << temp->time
-             << " Priority: " << temp->priority << endl;
-
-        temp = temp->next;
-    }
-}
-
-// Visit URL
-void visitURL(string url)
-{
-    Node *n = new Node{url, urlHead};
-    urlHead = n;
-
-    if(count == 5)
-    {
         Node *temp = urlHead;
 
-        while(temp->next->next != NULL)
+        for(int i = 0; i < count; i++)
+        {
+            a[i] = temp->url;
             temp = temp->next;
+        }
 
-        delete temp->next;
-        temp->next = NULL;
+        cout << "URL Added Successfully\n";
     }
-    else
+
+    // Display URL History
+    void displayURL()
     {
-        count++;
+        if(count == 0)
+        {
+            cout << "No URL History\n";
+            return;
+        }
+
+        cout << "\nURL History:\n";
+
+        for(int i = 0; i < count; i++)
+            cout << a[i] << endl;
     }
-
-    Node *temp = urlHead;
-
-    for(int i = 0; i < count; i++)
-    {
-        a[i] = temp->url;
-        temp = temp->next;
-    }
-
-    cout << "URL Added Successfully\n";
-}
-
-// Display URL History
-void displayURL()
-{
-    if(count == 0)
-    {
-        cout << "No URL History\n";
-        return;
-    }
-
-    cout << "\nURL History:\n";
-
-    for(int i = 0; i < count; i++)
-        cout << a[i] << endl;
-}
+};
 
 // Main Function
 int main()
@@ -143,6 +154,8 @@ int main()
     int ch, id, p;
     float t;
     string name, url;
+
+    System s;
 
     do
     {
@@ -160,25 +173,25 @@ int main()
             case 1:
                 cout << "Enter ID, Name, Time and Priority: ";
                 cin >> id >> name >> t >> p;
-                addTask(id, name, t, p);
+                s.addTask(id, name, t, p);
                 break;
 
             case 2:
-                executeTask();
+                s.executeTask();
                 break;
 
             case 3:
-                displayTask();
+                s.displayTask();
                 break;
 
             case 4:
                 cout << "Enter URL: ";
                 cin >> url;
-                visitURL(url);
+                s.visitURL(url);
                 break;
 
             case 5:
-                displayURL();
+                s.displayURL();
                 break;
 
             case 6:

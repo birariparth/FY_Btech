@@ -1,0 +1,10 @@
+Rohit Sharma,47,31
+Shubhman Gill,4,7
+Virat Kohli,54,63
+Shreyas Iyer,4,3
+KL Rahul,66,107
+Ravindra Jadeja,9,22
+Suryakumar Yadav,18,28
+Mohomad Shami,6,10
+Kuldeep Yadav,10,18
+Mohommed Siraj,9,8
